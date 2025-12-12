@@ -1,0 +1,144 @@
+/* CSS Geral */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center; /* Centralizar horizontalmente */
+  align-items: center; /* Centralizar verticalmente */
+  min-height: 100vh; /* Altura mínima da tela inteira */
+}
+
+.container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  margin: auto; /* Margens automáticas para centralizar */
+}
+
+.registration-form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  display: flex;
+  justify-content: center; /* Centraliza o conteúdo dos botões */
+  align-items: center; /* Alinha o conteúdo dos botões verticalmente */
+  width: 48%; /* Define a largura dos botões para garantir que sejam iguais */
+  padding: 15px; /* Ajuste o padding conforme necessário */
+  background-color: #37474f;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px; /* Adicionando margem superior */
+}
+
+button:hover {
+  background-color: #1e2936;
+}
+
+/* Estilo para o toogle */
+.select-toggle {
+  position: relative;
+}
+
+.select-toggle select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.select-toggle::after {
+  content: '\25BC';
+  font-size: 12px;
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between; /* Distribui os botões igualmente */
+}
+
+.save-button,
+.back-button {
+  display: inline-block;
+  width: 48%; /* Define a largura dos botões para garantir que sejam iguais */
+  padding: 15px; /* Ajuste o padding conforme necessário */
+  background-color: #37474f; /* Alterando a cor de fundo */
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.save-button i,
+.back-button i {
+  margin-right: 10px;
+}
+
+.save-button:hover,
+.back-button:hover {
+  background-color: #1e2936; /* Mudança de cor ao passar o mouse */
+}
+
+/* Adicionar responsividade */
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input[type="date"],
+  input[type="number"],
+  select {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}

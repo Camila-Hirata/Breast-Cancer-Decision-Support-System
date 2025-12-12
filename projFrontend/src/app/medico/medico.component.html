@@ -1,0 +1,26 @@
+<app-navbar></app-navbar>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <ul class="sidebar-menu">
+    <li class="menu-item">
+      <a routerLink="/listarUtentes_Medico" class="menu-link">
+        <i class="fas fa-list"></i> <!-- Ícone de lista -->
+        Listar Utentes
+      </a>
+    </li>
+    <li class="menu-item">
+      <a routerLink="/alerta" class="menu-link">
+        <i class="fas fa-bell"></i> <!-- Ícone de alerta -->
+        Alertas
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" style=" background-image: url('assets/images/imgFundo.png');">
+  <div class="welcome-container">
+    <h1>Bem-vindo, Dr. {{medicoName }}</h1>
+  </div>
+  <router-outlet></router-outlet>
+</main>

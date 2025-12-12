@@ -1,0 +1,37 @@
+<app-navbar></app-navbar>
+<br>
+<br>
+<br>
+<div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="registration-form">
+          <h2 style="font-size:30px;">Enviar Recomendação</h2>
+          <form (ngSubmit)="onSubmit()">
+            <div class="form-group">
+              <label for="data" style="font-size: 20px;">Data de Recomendação:</label>
+              <input id="data" [(ngModel)]="newRecomendacao.data" name="data" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="sugestao" style="font-size: 20px;">Recomendação:</label>
+              <input id="sugestao" [(ngModel)]="newRecomendacao.sugestao" name="sugestao" class="form-control" required>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn btn-primary back-button" (click)="goBack()">
+                <i class="fas fa-arrow-left"></i> Voltar
+              </button>
+              
+              <button  type="submit" class="btn btn-primary save-button">
+                <i class="fas fa-save"></i> Guardar
+              </button>
+  
+            </div>
+          </form>
+          
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,35 @@
+<app-navbar></app-navbar>
+<br>
+<br>
+<br>
+<div *ngIf="loading">A carregar...</div>
+<div *ngIf="error">{{ error }}</div>
+<div *ngIf="!loading && !error && inqueritoAlerta.length > 0">
+  <h1>Os seus alertas</h1>
+  <ul class="alerta-list">
+    <li *ngFor="let inqueritoAlert of inqueritoAlerta; let i = index" class="alerta-item">
+      <button class="select-button" (click)="selectAlerta(inqueritoAlert)">
+        <i class="fas fa-list-alt"></i>
+        {{ i + 1 }}.  {{ inqueritoAlert.alerta.data | date:'dd/MM/yy' }}
+      </button>
+      <div *ngIf="selectedInqueritoAlerta && selectedInqueritoAlerta.alerta._id === inqueritoAlert.alerta._id" class="alerta-details">
+        <p><strong>Nome do utente:</strong> {{ inqueritoAlert.utilizador.name }}</p>
+        <p><strong>Data de realização do inquérito:</strong> {{ inqueritoAlert.inquerito.data | date:'dd/MM/yy'}}</p>
+        <p><strong>Data do alerta:</strong> {{ inqueritoAlert.alerta.data | date:'dd/MM/yy'}}</p>
+        <p><strong>Probabilidade de cancro da mama (0-248):</strong> {{ inqueritoAlert.inquerito.probabilidade_Final}}</p>
+        <br>
+        <p><strong>Alerta:</strong> {{ inqueritoAlert.alerta.textoAlerta }}</p>
+        <button type="button" class="btn btn-secondary btn-block mt-3 d-block mx-auto" (click)="redirectToRegistarRecomendacao()"> <i class="fas fa-plus"></i> Nova Recomendação</button>
+      </div>
+    </li> 
+  </ul>
+  
+  <button class="back-button" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i>Voltar</button>
+
+</div>
+
+
+<div *ngIf="!loading && !error && inqueritoAlerta.length === 0" class="no-alerts">
+  <p>Nenhum alerta encontrado.</p>
+</div>

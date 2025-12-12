@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+<br><br><br>
+<div *ngIf="loading">A carregar...</div>
+<div *ngIf="error">{{ error }}</div>
+<div *ngIf="!loading && !error">
+  <h1>Lista de Utentes</h1>
+  <ul class="utente-list">
+    <li *ngFor="let utilizadorUtente of utilizadorUtentes; let i = index" class="utente-item">
+      <button class="select-button" (click)="selectUtente(utilizadorUtente)">
+        <i class="fas fa-user"></i>
+        {{ i + 1 }}. {{ utilizadorUtente.utilizador.name }}
+      </button>
+      <div *ngIf="selectedUtilizador && selectedUtilizador.utente._id === utilizadorUtente.utente._id" class="utente-details">
+        <p><strong>Nome:</strong> {{ utilizadorUtente.utilizador.name }}</p>
+        <p><strong>Email:</strong> {{ utilizadorUtente.utilizador.email }}</p>
+        <p><strong>Estado:</strong> {{ utilizadorUtente.utente.estado === 1 ? 'Ativo' : 'Inativo' }}</p>
+        <div class="state-buttons">
+          <button class="state-button active-button" [class.selected]="utilizadorUtente.utente.estado === 1"
+            (click)="updateUtenteStatus(utilizadorUtente.utente._id, utilizadorUtente.utente.medico, utilizadorUtente.utente.utilizador,1)"><i class="fas fa-check"></i> Ativar</button>
+          <button class="state-button inactive-button" [class.selected]="utilizadorUtente.utente.estado === 0"
+            (click)="updateUtenteStatus(utilizadorUtente.utente._id, utilizadorUtente.utente.medico, utilizadorUtente.utente.utilizador,0)"><i class="fas fa-times"></i> Desativar</button>
+            <button class="state-button" (click)="redirectToAlterarUtente()">Alterar Dados</button>
+        </div> 
+      </div>
+    </li>
+  </ul>
+
+  <button class="back-button" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i>Voltar</button>
+
+
+
+</div>

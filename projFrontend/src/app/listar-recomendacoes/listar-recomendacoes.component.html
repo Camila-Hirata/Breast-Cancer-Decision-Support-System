@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+<br><br><br>
+<div *ngIf="loading">A carregar...</div>
+<div *ngIf="error">{{ error }}</div>
+<div *ngIf="!loading && !error && inqueritoRecomendacao.length > 0">
+  <h1>As suas recomendações</h1>
+  <ul class="recomendacao-list">
+    <li *ngFor="let inqueritoRec of inqueritoRecomendacao; let i = index" class="recomendacao-item">
+      <button class="select-button" (click)="selectRecomendacao(inqueritoRec)">
+        <i class="fas fa-list-alt"></i>
+        {{ i + 1 }}. {{ inqueritoRec.recomendacao.data | date:'dd/MM/yy' }}
+      </button>
+      <div *ngIf="selectedInqueritoRecomedacao && selectedInqueritoRecomedacao.recomendacao._id === inqueritoRec.recomendacao._id" class="recomendacao-details">
+        <p><strong>Data de realização da recomendação:</strong> {{ inqueritoRec.recomendacao.data | date:'dd/MM/yy'}}</p>
+        <p><strong>Data de realização do inquérito:</strong> {{ inqueritoRec.inquerito.data | date:'dd/MM/yy'}}</p>
+        <br>
+        <p><strong>Recomendação:</strong> {{ inqueritoRec.recomendacao.sugestao }}</p>
+      </div>
+    </li>
+  </ul>
+    
+</div>
+
+<button class="back-button" (click)="goBack()">
+  <i class="fa-solid fa-arrow-left"></i>Voltar</button>
+
+<div *ngIf="!loading && !error && inqueritoRecomendacao.length === 0" class="no-recomendacoes">
+  <p>Nenhuma recomendação encontrada.</p>
+</div>
+

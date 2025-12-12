@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<br><br><br>
+<div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="registration-form">
+          <h2>Registar Médico</h2> 
+          <br>
+          <form (ngSubmit)="onSubmit()">
+            <div class="form-group">
+              <label for="name">Nome:</label>
+              <input id="name" [(ngModel)]="newUtilizador.name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email:</label>
+              <input id="email" [(ngModel)]="newUtilizador.email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="palavraPasse">Palavra-Passe:</label>
+              <input id="palavraPasse" type="password" [(ngModel)]="newUtilizador.palavraPasse" name="palavraPasse" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="palavraPasse">Especialidade:</label>
+                <input id="Especialidade"  [(ngModel)]="newMedico.especialidade" name="especialidade" class="form-control" required>
+            </div>
+              <div class="action-buttons">
+              <button class="btn btn-primary back-button" (click)="goBack()">
+                <i class="fas fa-arrow-left"></i> Voltar
+              </button>
+              
+              <button  type="submit" class="btn btn-primary save-button">
+                <i class="fas fa-save"></i> Registar
+              </button>
+            </div>
+        
+
+            
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  

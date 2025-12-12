@@ -1,0 +1,143 @@
+<app-navbar></app-navbar>
+<br>
+<br>
+<div>
+  <h2>Preencher Inquérito</h2>
+
+  <h3>Informações Pessoais</h3>
+  <label>Data de nascimento:
+    <input [(ngModel)]="inquerito.respostasInquerito.InfoPessoal.dataNascimento" type="date">
+  </label>
+  <label>Sexo:
+    <select [(ngModel)]="inquerito.respostasInquerito.InfoPessoal.sexo" (change)="onSexChange()">
+      <option value="masculino">Masculino</option>
+      <option value="feminino">Feminino</option>
+    </select>
+  </label>
+
+  <h3>Informação Médica</h3>
+  <label>Já realizou alguma terapia de reposição hormonal com estrogênio/progesterona?:
+    <select [(ngModel)]="inquerito.respostasInquerito.InfoMedicas.resposicaoHormonal">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+  <label>Encontra-se frequentemente exposto a radiação?:
+    <select [(ngModel)]="inquerito.respostasInquerito.InfoMedicas.exposicaoRadiacao">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+
+
+<label>Tem conhecimento se possui o gene BRAC1?:
+    <select [(ngModel)]="inquerito.respostasInquerito.InfoMedicas.conhecimentoGeneBRAC1" (change)="onConhecimentoGeneBracChange()">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+</label>
+<label *ngIf="showGeneBRAC1 && !noShow">
+    Possui o gene BRAC1?:
+    <select [(ngModel)]="inquerito.respostasInquerito.InfoMedicas.geneBRAC1">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+</label>
+
+
+
+  <h3>Estilo de Vida</h3>
+  <label>Normalmente, quantos copos de álcool bebe por dia?:
+    <input [(ngModel)]="inquerito.respostasInquerito.EstiloVida.freqAlcool" type="number">
+  </label>
+  <label>Você tem uma dieta saudável?:
+    <select [(ngModel)]="inquerito.respostasInquerito.EstiloVida.dieta">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+
+  <h3>Histórico Familiar</h3>
+  <label>Tem algum parente de primeiro grau que já teve cancro de mama?:
+    <select [(ngModel)]="inquerito.respostasInquerito.HistoricoFamiliar.parente1CancroMama">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+
+  <h3>Medidas Primárias</h3>
+  <label>Peso (Kg):
+    <input [(ngModel)]="inquerito.respostasInquerito.MedidasPrimarias.peso" type="number">
+  </label>
+  <label>Altura (cm):
+    <input [(ngModel)]="inquerito.respostasInquerito.MedidasPrimarias.altura" type="number">
+  </label>
+
+  <!-- Perguntas Feminino (aparecerão apenas se o sexo for feminino) -->
+  <h3 *ngIf="showPerguntasFem && !noShow">Perguntas Feminino</h3>
+  <label *ngIf="showPerguntasFem && !noShow">Em que idade teve a menarca (primeira menstruação)?:
+    <input [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.idadeMenstruacao" type="number">
+  </label>
+
+
+  <label *ngIf="showPerguntasFem &&  !noShow ">Já teve menopausa?:
+    <select [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.menopausa" (change)="onMenopausaChange()">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+  <label *ngIf="showPerguntasFem && showIdadeMenopausa && !noShow">Que idade tinha quando teve a menopausa?:
+    <input [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.idadeMenopausa" type="number">
+  </label>
+
+
+  <label *ngIf="showPerguntasFem && !noShow">Já engravidou? :
+    <select [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.gravidez" (change)="onGravidezChange()">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+  <label *ngIf="showPerguntasFem && showIdade1Filho  && !noShow">Que idade tinha quando teve seu primeiro filho?:
+    <input [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.idade1Filho" type="number">
+  </label>
+
+  
+  <label *ngIf="showPerguntasFem && !noShow">Tem histórico de cancro de mama?:
+    <select [(ngModel)]="inquerito.respostasInquerito.PerguntasFem.historialCancroMamaFem">
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </label>
+
+  <!-- Perguntas Masculino (aparecerão apenas se o sexo for masculino) -->
+  <h3 *ngIf="!showPerguntasFem && !noShow">Perguntas Masculino</h3>
+<label *ngIf="!showPerguntasFem && !noShow">Tem histórico de cancro de mama?:
+    <select [(ngModel)]="inquerito.respostasInquerito.PerguntasMasc.historialCancroMamaMasc">
+        <option value="sim">Sim</option>
+        <option value="não">Não</option>
+    </select>
+</label>
+
+
+
+</div>
+<!--
+<div class="action-buttons">
+  <button class="save-button" (click)="saveInquerito()">
+    <i class="fas fa-save"></i> Guardar
+  </button>
+</div>-->
+<!-- Acho que e assim mas tb nao sei-->
+<div class="action-buttons">
+  <button class="save-button" (click)="goBack()">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </button>
+  
+  <button  type="save-button" class="btn btn-primary save-button" (click)="saveInquerito()">
+    <i class="fas fa-save"></i> Guardar
+  </button>
+</div> 
+
+<br>
+<br>
+

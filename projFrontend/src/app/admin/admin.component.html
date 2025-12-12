@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <ul class="sidebar-menu">
+    <li class="menu-item">
+      <a routerLink="/Ativar_Utentes" class="menu-link">
+        <i class="fa-solid fa-user"></i>
+        Ativar Utentes
+      </a>
+    </li>
+    <li class="menu-item">
+      <a routerLink="/Registar_Medicos" class="menu-link">
+        <i class="fa-solid fa-user-doctor"></i>
+       Registar Médicos
+      </a>
+    </li>
+    <li class="menu-item">
+      <a routerLink="/Ativar_Medicos" class="menu-link">
+        <i class="fa-solid fa-hospital-user"></i>
+       Ativar Médicos
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" style=" background-image: url('assets/images/imgFundo.png');">
+  <div class="welcome-container">
+    <h1>Bem-vindo, Administrador </h1>
+  </div>
+  <router-outlet></router-outlet>
+</main>
+

@@ -1,0 +1,118 @@
+/* Estilos para a barra de navegação */
+.navbar {
+    background-color: #333; /* Cor de fundo */
+    color: #fff; /* Cor do texto */
+    padding: 10px 20px; /* Espaçamento interno */
+  }
+  
+  .navbar-title {
+    font-size: 24px; /* Tamanho da fonte do título */
+  }
+  
+  .navbar-nav {
+    list-style: none; /* Remove os marcadores de lista */
+    margin: 0;
+    padding: 0;
+  }
+  
+  .nav-item {
+    display: inline-block; /* Exibe os itens em linha */
+    margin-right: 10px; /* Espaçamento entre os itens */
+  }
+  
+  .nav-link {
+    color: #fff; /* Cor do link */
+    text-decoration: none; /* Remove sublinhado */
+  }
+  
+  /* Estilos para a barra de navegação */
+  .navbar {
+    background-color: #333; /* Cor de fundo */
+    color: #fff; /* Cor do texto */
+    padding: 10px 20px; /* Espaçamento interno */
+  }
+  
+  .navbar-title {
+    font-size: 24px; /* Tamanho da fonte do título */
+  }
+  
+  .navbar-nav {
+    list-style: none; /* Remove os marcadores de lista */
+    margin: 0;
+    padding: 0;
+  }
+  
+  .nav-item {
+    display: inline-block; /* Exibe os itens em linha */
+    margin-right: 10px; /* Espaçamento entre os itens */
+  }
+  
+  .nav-link {
+    color: #fff; /* Cor do link */
+    text-decoration: none; /* Remove sublinhado */
+  }
+  
+  .sidebar {
+    background-color: #37474f; /* Nova cor de fundo */
+    width: 250px; /* Largura da barra lateral */
+    height: 100%; /* Altura total */
+    position: fixed; /* Fixa a barra lateral na tela */
+    top: 0;
+    left: 0;
+    padding-top: 60px; /* Espaçamento superior */
+    margin-top: 60px;
+    transition: width 0.3s ease; /* Adiciona uma transição suave para a largura */
+  }
+  
+  .sidebar:hover {
+    width: 280px; /* Aumenta a largura ao passar o mouse */
+  }
+  
+  .sidebar-menu {
+    list-style: none; /* Remove os marcadores de lista */
+    padding: 0;
+    margin: 0;
+  }
+  
+  .menu-item {
+    margin-bottom: 10px; /* Espaçamento entre os itens de menu */
+  }
+  
+  .menu-link {
+    display: block; /* Exibe os links em bloco */
+    color: #fff; /* Cor do link */
+    text-decoration: none; /* Remove sublinhado */
+    padding: 15px; /* Espaçamento interno */
+    font-size: 25px; /* Tamanho da fonte */
+    transition: background-color 0.3s ease; /* Adiciona uma transição suave para a cor de fundo */
+  }
+  
+  .menu-link:hover {
+    background-color: #455a64; /* Cor de fundo ao passar o mouse */
+  }
+  
+  .welcome-container {
+    text-align: center;
+    font-size: 24px; /* Ajuste o tamanho da fonte conforme necessário */
+    color: #333; /* Cor do texto */
+    
+  }
+
+  .main-content {
+    min-height: 92vh; /* Garante que o main-content ocupe pelo menos 100% da altura da janela */
+    margin-left: 50px;
+    background-size: cover; /* Garante que a imagem cubra todo o conteúdo do elemento */
+    background-repeat: no-repeat; /* Evita repetição da imagem */
+    background-position: center center; /* Centraliza a imagem */
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column; /* Permite a adição de outros elementos */
+    justify-content: center; 
+    align-items: center; /* Centraliza os elementos filhos horizontalmente */
+    justify-content: center; /* Centraliza os elementos filhos verticalmente */
+}
+
+
+  
+  
+  

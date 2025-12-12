@@ -1,0 +1,47 @@
+<app-navbar></app-navbar>
+<br><br><br>
+<div *ngIf="loading">A carregar...</div>
+<div *ngIf="error">{{ error }}</div>
+<div *ngIf="!loading && !error && inqueritos.length > 0">
+  <h1>Os seus inquéritos</h1>
+  <ul class="inquerito-list">
+    <li *ngFor="let inquerito of inqueritos; let i = index" class="inquerito-item">
+      <button class="select-button" (click)="selectInquerito(inquerito)">
+        <i class="fa-solid fa-file-medical"></i>
+        {{ i + 1 }}. {{ inquerito.data | date:'dd/MM/yy' }}
+      </button>
+      <div *ngIf="selectedInquerito && selectedInquerito._id === inquerito._id" class="inquerito-details">
+        <p><strong>Data de realização do inquérito:</strong> {{ selectedInquerito.data | date:'dd/MM/yy' }}</p>
+        <div *ngIf="selectedInquerito">
+          <h3>Respostas do Inquérito</h3>
+          <ul>
+            <li><strong>Data de nascimento:</strong> {{ selectedInquerito.respostasInquerito.InfoPessoal.dataNascimento | date:'dd/MM/yy' || '-' }}</li>
+            <li><strong>Sexo:</strong> {{ selectedInquerito.respostasInquerito.InfoPessoal.sexo || '-' }}</li>
+            <li><strong>Terapia de reposição hormonal:</strong> {{ selectedInquerito.respostasInquerito.InfoMedicas.resposicaoHormonal || '-' }}</li>
+            <li><strong>Exposição a radiação:</strong> {{ selectedInquerito.respostasInquerito.InfoMedicas.exposicaoRadiacao || '-' }}</li>
+            <li><strong>Conhecimento do gene BRAC1:</strong> {{ selectedInquerito.respostasInquerito.InfoMedicas.conhecimentoGeneBRAC1 || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.InfoMedicas.conhecimentoGeneBRAC1 === 'sim'"><strong>Gene BRAC1:</strong> {{ selectedInquerito.respostasInquerito.InfoMedicas.geneBRAC1 || '-' }}</li>
+            <li><strong>Frequência de álcool:</strong> {{ selectedInquerito.respostasInquerito.EstiloVida.freqAlcool || '-' }}</li>
+            <li><strong>Dieta saudável:</strong> {{ selectedInquerito.respostasInquerito.EstiloVida.dieta || '-' }}</li>
+            <li><strong>Parente com cancro de mama:</strong> {{ selectedInquerito.respostasInquerito.HistoricoFamiliar.parente1CancroMama || '-' }}</li>
+            <li><strong>Peso (Kg):</strong> {{ selectedInquerito.respostasInquerito.MedidasPrimarias.peso || '-' }}</li>
+            <li><strong>Altura (cm):</strong> {{ selectedInquerito.respostasInquerito.MedidasPrimarias.altura || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.InfoPessoal.sexo === 'feminino'"><strong>Idade da primeira menstruação:</strong> {{ selectedInquerito.respostasInquerito.PerguntasFem.idadeMenstruacao || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.PerguntasFem.menopausa"><strong>Idade da menopausa:</strong> {{ selectedInquerito.respostasInquerito.PerguntasFem.idadeMenopausa || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.PerguntasFem.gravidez"><strong>Idade da primeira gravidez:</strong> {{ selectedInquerito.respostasInquerito.PerguntasFem.idade1Filho || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.PerguntasFem.historialCancroMamaFem"><strong>Histórico de cancro de mama:</strong> {{ selectedInquerito.respostasInquerito.PerguntasFem.historialCancroMamaFem || '-' }}</li>
+            <li *ngIf="selectedInquerito.respostasInquerito.InfoPessoal.sexo === 'masculino'"><strong>Histórico de cancro de mama:</strong> {{ selectedInquerito.respostasInquerito.PerguntasMasc.historialCancroMamaMasc || '-' }}</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<button class="back-button" (click)="goBack()">
+  <i class="fa-solid fa-arrow-left"></i>Voltar</button>
+
+  <div *ngIf="!loading && !error && inqueritos.length === 0" class="no-recomendacoes">
+    <p>Nenhum inquérito encontrado.</p>
+  </div>
+  

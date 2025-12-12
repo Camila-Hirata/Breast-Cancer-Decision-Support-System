@@ -1,0 +1,62 @@
+<header>
+  <h1>Clínica de Apoio à Decisão para Cancro da Mama - DoctorAlly</h1>
+  <br>
+  <nav>
+      <ul class="nav">
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre Nós</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contactos">Contactos</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+      </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <section id="sobre" class="row my-5">
+      <div class="col-md-6">
+          <h2>Sobre Nós</h2>
+          <p>
+              A nossa clínica dedica-se a fornecer apoio à decisão para o diagnóstico do cancro da mama. Utilizamos tecnologia de ponta para garantir os melhores cuidados para os nossos pacientes.
+          </p>
+      </div>
+      <div class="col-md-4">
+          <img src="assets/images/backgroung.jpg" alt="Clínica" class="img-fluid">
+      </div>
+  </section>
+
+  <section id="servicos" class="my-5">
+      <h2>Serviços</h2>
+      <ul>
+          <li>Consultas de Especialidade</li>
+          <li>Exames de Diagnóstico</li>
+          <li>Planeamento de Tratamento</li>
+          <li>Apoio Psicológico</li>
+      </ul>
+  </section>
+  <br>
+  <div class="container">
+    <section id="contactos" class="my-5">
+        <h2>Contactos</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <p><strong>Email:</strong> infoclinica&#64;apoio.pt</p>
+            </div>
+            <div class="col-md-4">
+                <p><strong>Telefone:</strong> +351 123 456 789</p>
+            </div>
+            <div class="col-md-4">
+                <p><strong>Endereço:</strong> Rua da Clínica, 123, Porto</p>
+            </div>
+        </div>
+    </section>
+  </div>
+  
+</div>
+
+<footer>
+  <p>&copy; 2024 DoctorAlly</p>
+</footer>
+
+
+<nav *ngIf="isHomePage()">
+</nav>

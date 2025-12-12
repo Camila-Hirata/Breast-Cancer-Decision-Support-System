@@ -1,0 +1,9 @@
+# Ignora pastas de dependências do Node.js
+projBackend/node_modules/
+projFrontend/node_modules/
+
+# Ficheiros de sistema do macOS
+.DS_Store
+
+# Ignora ficheiros RTF (rich text format)
+*.rtf

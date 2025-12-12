@@ -1,0 +1,44 @@
+.login-form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  width: 50%;
+  padding: 10px;
+  background-color: rgb(101, 134, 151);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px; /* Adicionando margem superior */
+}
+
+button:hover {
+  background-color: #1e2936;
+}
+
+.centered-link {
+  display: inline-block;
+  margin: 0 auto;
+  margin-top: 20px; /* Ajuste conforme necessário */
+  padding: 5px;
+  text-align: center;
+}

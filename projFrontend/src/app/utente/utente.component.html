@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <ul class="sidebar-menu">
+    <li class="menu-item">
+      <a routerLink="/inquerito" class="menu-link">
+        <i class="fa-solid fa-file-medical"></i> Realizar Inquérito</a>
+    </li>
+    <li class="menu-item">
+      <a routerLink="/Listar_Inqueritos" class="menu-link">
+        <i class="fa-solid fa-book-medical"></i> Ver Inquéritos</a>
+    </li>
+    <li class="menu-item">
+      <a routerLink="/Listar_Recomendacoes" class="menu-link">
+        <i class="fa-solid fa-notes-medical"></i> Recomendações</a>
+    </li>
+  </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" style=" background-image: url('assets/images/imgFundo.png');">
+  <div class="welcome-container">
+    <h1>Bem-vindo, {{ utenteName }} </h1>
+    <h2>O seu médico é o Dr. {{ medicoName }} </h2>
+  </div>
+  <router-outlet></router-outlet>
+</main>
+  <!--<div>
+    <button (click)="redirectToInquerito()">Realizar Inquérito</button>
+  </div>-->

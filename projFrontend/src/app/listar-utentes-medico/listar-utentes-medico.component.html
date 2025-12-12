@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+<br>
+<br>
+<br>
+ <div *ngIf="loading">A carregar...</div>
+<div *ngIf="error">{{ error }}</div>
+<div *ngIf="!loading && !error && utilizadorUtentes.length > 0">
+  <h1 >Os seus utentes</h1>
+  <ul class="utente-list">
+    <li *ngFor="let utilizadorUtente of utilizadorUtentes; let i = index" class="utente-item">
+      <button class="select-button" (click)="selectUtente(utilizadorUtente)">
+        <i class="fas fa-user"></i>
+        {{ i + 1 }}. {{ utilizadorUtente.utilizador.name }}
+      </button>
+      <div *ngIf="selectedUtilizador && selectedUtilizador.utente._id === utilizadorUtente.utente._id" class="utente-details">
+        <p><strong>Nome:</strong> {{ utilizadorUtente.utilizador.name }}</p>
+        <p><strong>Email:</strong> {{ utilizadorUtente.utilizador.email }}</p>
+      </div>
+    </li>
+  </ul>
+
+  <button class="back-button" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i>Voltar</button>
+
+
+</div> 
+<div *ngIf="!loading && !error && utilizadorUtentes.length === 0" class="no-utentes">
+  <p>Nenhum utente encontrado.</p>
+</div>
+
+

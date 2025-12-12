@@ -1,0 +1,137 @@
+/* Estilos gerais */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center; /* Centralizar horizontalmente */
+  align-items: center; /* Centralizar verticalmente */
+  min-height: 100vh; /* Altura mínima da tela inteira */
+}
+
+div {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  margin: auto; /* Margens automáticas para centralizar */
+}
+
+h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+h3 {
+  font-size: 20px;
+  color: #555;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+label {
+  display: block;
+  margin-bottom: 15px;
+  color: #666;
+  font-size: 16px;
+}
+
+input[type="date"],
+input[type="number"],
+select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+button {
+  display: inline-block;
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Adicionar responsividade */
+@media (max-width: 600px) {
+  div {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input[type="date"],
+  input[type="number"],
+  select {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 5px; /* Adiciona uma margem superior para espaçamento */
+}
+
+.save-button,
+.back-button {
+  width: 48%; /* Define a largura dos botões para garantir que sejam iguais */
+  display: flex;
+  justify-content: center; /* Centraliza o conteúdo dos botões */
+  align-items: center; /* Alinha o conteúdo dos botões verticalmente */
+  background-color: #37474f; /* Alterando a cor de fundo */
+  color: #fff;
+  padding: 15px; /* Ajuste o padding conforme necessário */
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  margin: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.save-button i,
+.back-button i {
+  margin-right: 10px;
+}
+
+.save-button:hover,
+.back-button:hover {
+  background-color: #1e2936; /* Mudança de cor ao passar o mouse */
+}

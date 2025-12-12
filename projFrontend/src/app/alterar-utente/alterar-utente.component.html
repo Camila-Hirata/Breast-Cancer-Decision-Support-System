@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+<br><br><br>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="registration-form">
+        <h2>Alterar Dados Utente</h2>
+        <br>
+        <form (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="name">Nome:</label>
+            <input id="name" [(ngModel)]="utilizador.name" name="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input id="email" [(ngModel)]="utilizador.email" name="email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="palavraPasse">Palavra-Passe:</label>
+            <input id="palavraPasse"  [(ngModel)]="utilizador.palavraPasse" name="palavraPasse" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="medicoAtual">Médico atualmente associado:</label>
+            <p id="medicoAtual" style="font-weight: bold;">{{ nomeMedicoAssociado }}</p>
+          </div>
+          <div class="form-group select-toggle">
+            <label for="medico">Médico associado:</label>
+            <select id="medico" [(ngModel)]="nomeMedico" (ngModelChange)="selectMedico($event)" name="medico" class="form-control" required>
+              <option *ngFor="let utilizadorMedico of utilizadorMedicos" [ngValue]="utilizadorMedico">
+                {{ utilizadorMedico.utilizador.name }}
+              </option>
+            </select>
+          </div>
+          <br>
+          <div class="action-buttons">
+            <button class="btn btn-primary back-button" (click)="goBack()">
+              <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            
+            <button type="submit" class="btn btn-primary save-button">
+              <i class="fas fa-save"></i> Atualizar
+            </button>
+          </div>
+          <br>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
